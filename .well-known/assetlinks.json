@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ultramusic.player",
+    "sha256_cert_fingerprints": ["1F:5B:4C:25:8A:96:08:3A:32:6A:90:FA:D7:FC:24:7A:95:EB:44:40:A0:62:4A:80:87:27:DB:4C:B4:3B:C4:FB"]
+  }
+}]
