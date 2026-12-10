@@ -17,12 +17,12 @@
 <main>
   <h1>Join to listen together</h1>
   <p>Someone invited you to listen to music in sync.</p>
-  <a class="open" id="open" href="#">Open in Ultra Music</a>
-  <p>If nothing happens, install Ultra Music on your Android phone, then open this link again.</p>
+  <a class="open" id="open" href="#">Open in Mosiqey</a>
+  <p>If nothing happens, install Mosiqey on your Android phone, then open this link again.</p>
 </main>
 <script>
   var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (code) document.getElementById("open").href = "ultramusic://join/" + code;
+  if (code) document.getElementById("open").href = "mosiqey://join/" + code;
 </script>
 </body>
 </html>
