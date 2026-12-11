@@ -4,25 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listen on Mosiqey</title>
+<!-- Chat apps read these without running the script, so every song shares the same card. -->
+<meta name="description" content="Someone shared a song with you. Tap to listen on Mosiqey.">
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="Mosiqey">
+<meta property="og:title" content="Listen on Mosiqey">
+<meta property="og:description" content="Someone shared a song with you. Tap to listen on Mosiqey.">
+<meta property="og:image" content="https://zamansadiq.github.io/icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/icon.png">
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121212; color: #eee; font: 16px/1.5 system-ui, sans-serif; }
   main { max-width: 22rem; padding: 24px; text-align: center; }
   h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  img.cover { width: 240px; height: 240px; object-fit: cover; border-radius: 16px; margin-bottom: 16px; display: none; }
+  .artist { color: #b0b0b0; margin: 0 0 8px; }
   p { color: #b0b0b0; margin: 8px 0; }
   a.open { display: inline-block; margin-top: 16px; padding: 12px 28px; border-radius: 24px; background: #b69df8; color: #1b1033; font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Listen on Mosiqey</h1>
-  <p>Someone shared a song with you.</p>
+  <img class="cover" id="cover" alt="">
+  <h1 id="title">Listen on Mosiqey</h1>
+  <p class="artist" id="artist" hidden></p>
+  <p id="lead">Someone shared a song with you.</p>
   <a class="open" id="open" href="#">Open in Mosiqey</a>
   <p>If nothing happens, install Mosiqey on your Android phone, then open this link again.</p>
 </main>
 <script>
   var id = (new URLSearchParams(location.search).get("v") || "").replace(/[^A-Za-z0-9_-]/g, "");
-  if (id) document.getElementById("open").href = "mosiqey://song/" + id;
+  var q = new URLSearchParams(location.search), title = q.get("t"), artist = q.get("a");
+  if (id) {
+    var extra = new URLSearchParams(); // the name and artist go on to the app too
+    if (title) extra.set("t", title);
+    if (artist) extra.set("a", artist);
+    document.getElementById("open").href = "mosiqey://song/" + id + (extra.toString() ? "?" + extra : "");
+    var cover = document.getElementById("cover");
+    cover.onload = function () { cover.style.display = "block"; };
+    cover.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  }
+  if (title) { // textContent, never HTML: the name comes from the link
+    document.getElementById("title").textContent = title;
+    document.title = title + (artist ? " – " + artist : "") + " · Mosiqey";
+    document.getElementById("lead").textContent = "Shared with you on Mosiqey.";
+  }
+  if (artist) { var a = document.getElementById("artist"); a.textContent = artist; a.hidden = false; }
 </script>
 </body>
 </html>
